@@ -23,16 +23,8 @@
     </div>
     <nav class="flex-1 p-3 space-y-1 text-sm">
       <div onclick="showMenu('ganti-meter')" class="nav-item p-3 rounded-lg">⚡ GANTI METER</div>
-      <div>
-        <div onclick="toggleP2TL()" class="nav-item nav-active p-3 rounded-lg flex justify-between items-center">
-          <span>🔍 P2TL</span>
-          <span class="text-xs">▼</span>
-        </div>
-        <div id="submenu-p2tl" class="pl-6 mt-1 space-y-1">
-          <div onclick="showMenu('progress-p2tl')" class="nav-item p-2 rounded text-sky-400">• Progress P2TL</div>
-          <div onclick="showMenu('anev-target')" class="nav-item p-2 rounded">• ANEV TARGET</div>
-        </div>
-      </div>
+      <!-- Wadah Menu P2TL & Submenu (diatur oleh ux-p2tl.js) -->
+      <div id="menu-p2tl-wrapper"></div>
       <div onclick="showMenu('susut')" class="nav-item p-3 rounded-lg">📉 SUSUT</div>
       <div onclick="showMenu('upload-db')" class="nav-item p-3 rounded-lg">📤 UPLOAD DATABASE</div>
     </nav>
@@ -40,19 +32,12 @@
 
   <!-- KONTEN UTAMA -->
   <main class="flex-1 overflow-y-auto p-6">
+    <!-- Wadah seluruh submenu P2TL (diisi oleh ux-p2tl.js dan file masing-masing submenu) -->
+    <section id="sec-progres-p2tl"></section>
+    <section id="sec-progres-surat" class="hidden"></section>
+    <section id="sec-anev-target" class="hidden"></section>
 
-    <!-- 1. WADAH SUBMENU PROGRESS P2TL (Diisi otomatis oleh file progress-p2tl.js) -->
-    <section id="sec-progress-p2tl"></section>
-
-    <!-- 2. WADAH SUBMENU ANEV TARGET -->
-    <section id="sec-anev-target" class="hidden space-y-4">
-      <h2 class="text-2xl font-bold">ANEV TARGET P2TL</h2>
-      <div class="card p-6 text-slate-400 text-sm">
-        Halaman analisa evaluasi target (TO vs Realisasi Progress P2TL) siap dikembangkan di file terpisah berikutnya.
-      </div>
-    </section>
-
-    <!-- PLACEHOLDER MENU UTAMA LAIN -->
+    <!-- Placeholder Menu Utama Lain -->
     <section id="sec-ganti-meter" class="hidden"><h2 class="text-2xl font-bold">Ganti Meter</h2><p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p></section>
     <section id="sec-susut" class="hidden"><h2 class="text-2xl font-bold">Susut</h2><p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p></section>
     <section id="sec-upload-db" class="hidden"><h2 class="text-2xl font-bold">Upload Database</h2><p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p></section>
@@ -62,21 +47,27 @@
   <script>
     const SUPABASE_URL = 'https://qtnrizhpnatpzpqworlne.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_zrjGeTK1_gb0jF0JB4aPhQ_i5c7Fq_N';
-    const APPSHEET_GAS_URL = 'https://script.google.com/macros/s/AKfycbz73gyV_LIEffJ9E5DvlvCVo2EJfJZ17McTK8ravBpbejTOZNXQpw9FaMJN_Zn2qG-2/exec';
+    const APPSHEET_GAS_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_KAMU';
+    const SURAT_GAS_URL = 'GANTI_DENGAN_URL_WEB_APP_PROGRES_SURAT_JIKA_ADA';
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     function showMenu(id) {
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
-      document.getElementById('sec-' + id).classList.remove('hidden');
-    }
+      const target = document.getElementById('sec-' + id);
+      if (target) target.classList.remove('hidden');
 
-    function toggleP2TL() {
-      document.getElementById('submenu-p2tl').classList.toggle('hidden');
+      // Perbarui sorotan aktif submenu jika diatur di ux-p2tl.js
+      if (typeof setActiveP2TLSubmenu === 'function') {
+        setActiveP2TLSubmenu(id);
+      }
     }
   </script>
 
-  <!-- MEMANGGIL FILE MODUL PROGRESS P2TL -->
-  <script src="progress-p2tl.js"></script>
+  <!-- PEMANGGILAN FILE MODULAR P2TL -->
+  <script src="ux-p2tl.js"></script>
+  <script src="progres-p2tl.js"></script>
+  <script src="progres-surat.js"></script>
+  <script src="anev-target.js"></script>
 </body>
 </html>
