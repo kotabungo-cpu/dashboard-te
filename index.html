@@ -21,24 +21,39 @@
       <h1 class="text-lg font-bold text-sky-400">DASHBOARD TE</h1>
       <p class="text-xs text-slate-400">Transaksi Energi Monitoring</p>
     </div>
-    <nav class="flex-1 p-3 space-y-1 text-sm">
-      <div onclick="showMenu('ganti-meter')" class="nav-item p-3 rounded-lg">⚡ GANTI METER</div>
-      <!-- Wadah Menu P2TL & Submenu (diatur oleh ux-p2tl.js) -->
+    <nav class="flex-1 p-3 space-y-1 text-sm overflow-y-auto">
+      <!-- Wadah Menu GANTI METER (diatur oleh ux-ganti-meter.js) -->
+      <div id="menu-ganti-meter-wrapper"></div>
+
+      <!-- Wadah Menu P2TL (diatur oleh ux-p2tl.js) -->
       <div id="menu-p2tl-wrapper"></div>
+
       <div onclick="showMenu('susut')" class="nav-item p-3 rounded-lg">📉 SUSUT</div>
+
+      <!-- Wadah Menu MATERIAL TE (diatur oleh ux-material-te.js) -->
+      <div id="menu-material-te-wrapper"></div>
+
       <div onclick="showMenu('upload-db')" class="nav-item p-3 rounded-lg">📤 UPLOAD DATABASE</div>
     </nav>
   </aside>
 
   <!-- KONTEN UTAMA -->
   <main class="flex-1 overflow-y-auto p-6">
-    <!-- Wadah seluruh submenu P2TL (diisi oleh ux-p2tl.js dan file masing-masing submenu) -->
+    <!-- Wadah Submenu GANTI METER -->
+    <section id="sec-har-sbl" class="hidden"></section>
+    <section id="sec-ganmet-pasca" class="hidden"></section>
+    <section id="sec-ganmet-pra" class="hidden"></section>
+    <section id="sec-ganmet-tidak-mau" class="hidden"></section>
+
+    <!-- Wadah Submenu P2TL -->
     <section id="sec-progres-p2tl"></section>
     <section id="sec-progres-surat" class="hidden"></section>
     <section id="sec-anev-target" class="hidden"></section>
 
+    <!-- Wadah Menu MATERIAL TE -->
+    <section id="sec-material-te" class="hidden"></section>
+
     <!-- Placeholder Menu Utama Lain -->
-    <section id="sec-ganti-meter" class="hidden"><h2 class="text-2xl font-bold">Ganti Meter</h2><p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p></section>
     <section id="sec-susut" class="hidden"><h2 class="text-2xl font-bold">Susut</h2><p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p></section>
     <section id="sec-upload-db" class="hidden"><h2 class="text-2xl font-bold">Upload Database</h2><p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p></section>
   </main>
@@ -48,7 +63,6 @@
     const SUPABASE_URL = 'https://qtnrizhpnatpzpqworlne.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_zrjGeTK1_gb0jF0JB4aPhQ_i5c7Fq_N';
     const APPSHEET_GAS_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_KAMU';
-    const SURAT_GAS_URL = 'GANTI_DENGAN_URL_WEB_APP_PROGRES_SURAT_JIKA_ADA';
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -57,17 +71,24 @@
       const target = document.getElementById('sec-' + id);
       if (target) target.classList.remove('hidden');
 
-      // Perbarui sorotan aktif submenu jika diatur di ux-p2tl.js
-      if (typeof setActiveP2TLSubmenu === 'function') {
-        setActiveP2TLSubmenu(id);
-      }
+      if (typeof setActiveP2TLSubmenu === 'function') setActiveP2TLSubmenu(id);
+      if (typeof setActiveGanmetSubmenu === 'function') setActiveGanmetSubmenu(id);
+      if (typeof setActiveMaterialMenu === 'function') setActiveMaterialMenu(id);
     }
   </script>
 
-  <!-- PEMANGGILAN FILE MODULAR P2TL -->
+  <!-- MODUL GANTI METER -->
+  <script src="ux-ganti-meter.js"></script>
+  <script src="ganti-meter.js"></script>
+
+  <!-- MODUL P2TL -->
   <script src="ux-p2tl.js"></script>
   <script src="progres-p2tl.js"></script>
   <script src="progres-surat.js"></script>
   <script src="anev-target.js"></script>
+
+  <!-- MODUL MATERIAL TE -->
+  <script src="ux-material-te.js"></script>
+  <script src="material-te.js"></script>
 </body>
 </html>
