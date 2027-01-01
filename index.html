@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -78,7 +79,7 @@
       </div>
       <div id="menu-ganti-meter-wrapper"></div>
       <div id="menu-p2tl-wrapper"></div>
-      <div id="nav-susut" onclick="showMenu('susut')" class="nav-item p-3 rounded-lg">📉 SUSUT</div>
+      <div id="menu-susut-wrapper"></div>
       <div id="menu-material-te-wrapper"></div>
       <div id="nav-upload-db" onclick="showMenu('upload-db')" class="nav-item p-3 rounded-lg">📤 UPLOAD DATABASE</div>
     </nav>
@@ -115,12 +116,19 @@
       <section id="sec-progres-surat" class="hidden"></section>
       <section id="sec-anev-target" class="hidden"></section>
 
+      <!-- Wadah Submenu SUSUT -->
+      <section id="sec-salur-gi" class="hidden"></section>
+      <section id="sec-simpel-s" class="hidden"></section>
+      <section id="sec-dokter-susut" class="hidden"></section>
+
       <!-- Wadah Menu MATERIAL TE -->
       <section id="sec-material-te" class="hidden"></section>
 
       <!-- Placeholder Menu Utama Lain -->
-      <section id="sec-susut" class="hidden"><h2 class="text-2xl font-bold font-hud text-cyan-300">SUSUT</h2><p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p></section>
-      <section id="sec-upload-db" class="hidden"><h2 class="text-2xl font-bold font-hud text-cyan-300">UPLOAD DATABASE</h2><p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p></section>
+      <section id="sec-upload-db" class="hidden">
+        <h2 class="text-2xl font-bold font-hud text-cyan-300">UPLOAD DATABASE</h2>
+        <p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p>
+      </section>
     </main>
   </div>
 
@@ -149,6 +157,7 @@
       document.getElementById('nav-main-dashboard').classList.toggle('nav-active', id === 'main-dashboard');
       if (typeof setActiveP2TLSubmenu === 'function') setActiveP2TLSubmenu(id);
       if (typeof setActiveGanmetSubmenu === 'function') setActiveGanmetSubmenu(id);
+      if (typeof setActiveSusutSubmenu === 'function') setActiveSusutSubmenu(id);
       if (typeof setActiveMaterialMenu === 'function') setActiveMaterialMenu(id);
     }
   </script>
@@ -165,6 +174,12 @@
   <script src="progres-p2tl.js"></script>
   <script src="progres-surat.js"></script>
   <script src="anev-target.js"></script>
+
+  <!-- MODUL SUSUT -->
+  <script src="ux-susut.js"></script>
+  <script src="susut-salur-gi.js"></script>
+  <script src="susut-simpel-s.js"></script>
+  <script src="susut-dokter.js"></script>
 
   <!-- MODUL MATERIAL TE -->
   <script src="ux-material-te.js"></script>
