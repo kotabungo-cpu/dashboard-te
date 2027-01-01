@@ -1,17 +1,16 @@
 // ==========================================
-// MODUL KHUSUS: PROGRESS P2TL
+// MODUL KHUSUS: PROGRES P2TL
 // ==========================================
 
 let p2tlData = [];
 
-// 1. Render tampilan HTML modul Progress P2TL ke dalam section
-function initProgressP2TL() {
-  const container = document.getElementById('sec-progress-p2tl');
+function initProgresP2TL() {
+  const container = document.getElementById('sec-progres-p2tl');
   container.innerHTML = `
     <div class="space-y-6">
       <div class="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <h2 class="text-2xl font-bold">Progress P2TL</h2>
+          <h2 class="text-2xl font-bold">PROGRES P2TL</h2>
           <p class="text-sm text-slate-400">Gabungan data AppSheet (BONGKAR P2TL) & Input Manual (Supabase)</p>
         </div>
         <div class="flex gap-2">
@@ -71,7 +70,7 @@ function initProgressP2TL() {
     <!-- MODAL INPUT MANUAL -->
     <div id="p2tl-modalManual" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
       <div class="card w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto">
-        <h3 class="text-lg font-bold mb-4">Input Manual Progress P2TL</h3>
+        <h3 class="text-lg font-bold mb-4">Input Manual PROGRES P2TL</h3>
         <form id="p2tl-formManual" onsubmit="p2tlSaveManual(event)" class="grid grid-cols-2 gap-3 text-sm">
           <select name="bongkar_segel" class="bg-slate-900 border border-slate-700 p-2 rounded">
             <option value="SEGEL">SEGEL</option>
@@ -101,14 +100,12 @@ function initProgressP2TL() {
       </div>
     </div>
   `;
-
   p2tlLoadData();
 }
 
 function p2tlOpenModal() { document.getElementById('p2tl-modalManual').classList.remove('hidden'); }
 function p2tlCloseModal() { document.getElementById('p2tl-modalManual').classList.add('hidden'); }
 
-// 2. Ambil data dari Supabase
 async function p2tlLoadData() {
   document.getElementById('p2tl-statusText').innerText = 'Memuat data dari Supabase...';
   const { data, error } = await db.from('progress_p2tl').select('*').order('id', { ascending: false });
@@ -120,7 +117,6 @@ async function p2tlLoadData() {
   p2tlRenderTable();
 }
 
-// 3. Render KPI & Tabel
 function p2tlRenderTable() {
   const q = document.getElementById('p2tl-searchBox').value.toLowerCase();
   const filtered = p2tlData.filter(r =>
@@ -155,7 +151,6 @@ function p2tlRenderTable() {
   document.getElementById('p2tl-statusText').innerText = `Menampilkan ${filtered.length} dari ${p2tlData.length} baris`;
 }
 
-// 4. Simpan Input Manual ke Supabase
 async function p2tlSaveManual(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
@@ -169,7 +164,6 @@ async function p2tlSaveManual(e) {
   p2tlLoadData();
 }
 
-// 5. Tarik data dari Google Spreadsheet (BONGKAR P2TL)
 async function p2tlSyncAppSheet() {
   if (APPSHEET_GAS_URL.includes('GANTI_DENGAN')) {
     return alert('URL Google Apps Script belum dipasang di index.html.');
@@ -212,5 +206,4 @@ async function p2tlSyncAppSheet() {
   }
 }
 
-// Jalankan modul saat halaman dibuka
-initProgressP2TL();
+initProgresP2TL();
