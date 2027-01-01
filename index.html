@@ -81,7 +81,7 @@
       <div id="menu-p2tl-wrapper"></div>
       <div id="menu-susut-wrapper"></div>
       <div id="menu-material-te-wrapper"></div>
-      <div id="nav-upload-db" onclick="showMenu('upload-db')" class="nav-item p-3 rounded-lg">📤 UPLOAD DATABASE</div>
+      <div id="menu-upload-db-wrapper"></div>
     </nav>
     <div class="p-3 border-t border-cyan-500/20 text-[10px] text-cyan-300/60 flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -110,6 +110,7 @@
       <section id="sec-ganmet-pasca" class="hidden"></section>
       <section id="sec-ganmet-pra" class="hidden"></section>
       <section id="sec-ganmet-tidak-mau" class="hidden"></section>
+      <section id="sec-anev-target-ganmet" class="hidden"></section>
 
       <!-- Wadah Submenu P2TL -->
       <section id="sec-progres-p2tl" class="hidden"></section>
@@ -124,11 +125,11 @@
       <!-- Wadah Menu MATERIAL TE -->
       <section id="sec-material-te" class="hidden"></section>
 
-      <!-- Placeholder Menu Utama Lain -->
-      <section id="sec-upload-db" class="hidden">
-        <h2 class="text-2xl font-bold font-hud text-cyan-300">UPLOAD DATABASE</h2>
-        <p class="text-slate-400 mt-2">Menunggu tahap berikutnya.</p>
-      </section>
+      <!-- Wadah Submenu UPLOAD DATABASE -->
+      <section id="sec-upload-dil" class="hidden"></section>
+      <section id="sec-upload-309-lpb" class="hidden"></section>
+      <section id="sec-upload-309-pasca" class="hidden"></section>
+      <section id="sec-upload-309-total" class="hidden"></section>
     </main>
   </div>
 
@@ -159,6 +160,7 @@
       if (typeof setActiveGanmetSubmenu === 'function') setActiveGanmetSubmenu(id);
       if (typeof setActiveSusutSubmenu === 'function') setActiveSusutSubmenu(id);
       if (typeof setActiveMaterialMenu === 'function') setActiveMaterialMenu(id);
+      if (typeof setActiveUploadDbSubmenu === 'function') setActiveUploadDbSubmenu(id);
     }
   </script>
 
@@ -168,6 +170,7 @@
   <!-- MODUL GANTI METER -->
   <script src="ux-ganti-meter.js"></script>
   <script src="ganti-meter.js"></script>
+  <script src="anev-target-ganmet.js"></script>
 
   <!-- MODUL P2TL -->
   <script src="ux-p2tl.js"></script>
@@ -184,5 +187,9 @@
   <!-- MODUL MATERIAL TE -->
   <script src="ux-material-te.js"></script>
   <script src="material-te.js"></script>
+
+  <!-- MODUL UPLOAD DATABASE -->
+  <script src="ux-upload-db.js"></script>
+  <script src="upload-db.js"></script>
 </body>
 </html>
